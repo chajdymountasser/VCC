@@ -1,0 +1,35 @@
+---
+- name: Installer les outils de base
+  ansible.builtin.package:
+    name: [git, curl, vim]
+    state: present
+
+- name: Créer le répertoire du projet
+  ansible.builtin.file:
+    path: /opt/fsaccloud
+    state: directory
+    mode: '0755'
+
+- name: Créer un utilisateur
+  ansible.builtin.user:
+    name: etudiant
+    state: present
+    create_home: true
+    shell: /bin/bash
+
+- name: Créer le groupe bd2c
+  ansible.builtin.group:
+    name: bd2c
+    state: present
+
+- name: Ajouter etudiant au groupe bd2c
+  ansible.builtin.user:
+    name: etudiant
+    groups: bd2c
+    append: true
+
+- name: Créer le fichier info du projet
+  ansible.builtin.copy:
+    content: "FSACCloud\n"
+    dest: /opt/fsaccloud/info.txt
+    mode: '0644'

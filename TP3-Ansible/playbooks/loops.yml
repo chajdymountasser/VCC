@@ -1,0 +1,40 @@
+---
+- name: Gestion des paquets, groupes et utilisateurs
+  hosts: all
+  become: true
+
+  vars:
+    packages:
+      - git
+      - curl
+      - vim
+
+    linux_groups:
+      - developpeurs
+      - administrateurs
+
+    users:
+      - {name: dev01, shell: /bin/bash}
+      - {name: dev02, shell: /bin/bash}
+      - {name: admin01, shell: /bin/bash}
+
+  tasks:
+    - name: Installer les paquets
+      ansible.builtin.package:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ packages }}"
+
+    - name: Créer les groupes
+      ansible.builtin.group:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ linux_groups }}"
+
+    - name: Créer les utilisateurs
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        shell: "{{ item.shell }}"
+        state: present
+        create_home: true
+      loop: "{{ users }}"

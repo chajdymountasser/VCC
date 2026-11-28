@@ -1,0 +1,10 @@
+---
+- hosts: all
+  tasks:
+    - ansible.builtin.debug:
+        msg: "{{ project_name }} : {{ ansible_facts.distribution }}"
+
+- hosts: web01
+  tasks:
+    - ansible.builtin.debug:
+        msg: "Rôle de {{ inventory_hostname }} : {{ web_role }}"

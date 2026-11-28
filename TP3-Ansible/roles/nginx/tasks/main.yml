@@ -1,0 +1,20 @@
+---
+- name: Créer le dossier du site
+  ansible.builtin.file:
+    path: "{{ document_root }}"
+    state: directory
+    mode: '0755'
+
+- name: Générer la page HTML personnalisée
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ document_root }}/index.html"
+    mode: '0644'
+
+- name: Générer la configuration Nginx
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/conf.d/fsaccloud.conf
+    mode: '0644'
+    backup: true
+  notify: Recharger Nginx

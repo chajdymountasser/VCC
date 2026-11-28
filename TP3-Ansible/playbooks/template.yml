@@ -1,0 +1,11 @@
+---
+- name: Générer une page Web personnalisée
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Générer la page Web
+      ansible.builtin.template:
+        src: ../templates/index.html.j2
+        dest: /var/www/html/index.html
+        mode: '0644'

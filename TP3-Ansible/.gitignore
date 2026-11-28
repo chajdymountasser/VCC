@@ -1,0 +1,18 @@
+# Ansible Vault - secrets
+vault.yml
+**/vault.yml
+
+# Clés privées SSH
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Binaires MinIO
+roles/minio/files/minio
+roles/minio/files/mc
+
+# Fichiers temporaires
+*.retry
+__pycache__/
+*.pyc
