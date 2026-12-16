@@ -1,0 +1,55 @@
+---
+- name: Attendre que le verrou apt soit libre
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Attendre la libération du verrou dpkg
+      ansible.builtin.shell: |
+        while fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1; do sleep 5; done
+      changed_when: false
+      timeout: 300
+
+- name: Configuration commune
+  hosts: all
+  become: true
+  roles:
+    - common
+
+- name: Serveur Web
+  hosts: webservers
+  become: true
+  pre_tasks:
+    - name: Installer Nginx (absent d'un conteneur neuf)
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+        lock_timeout: 300
+
+    - name: Activer et démarrer Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+  roles:
+    - nginx
+
+- name: PostgreSQL
+  hosts: dbservers
+  become: true
+  pre_tasks:
+    - name: Installer acl (requis pour become_user postgres)
+      ansible.builtin.apt:
+        name: acl
+        state: present
+        lock_timeout: 300
+  roles:
+    - postgresql
+
+- name: Stockage MinIO
+  hosts: objectstorage
+  become: true
+  roles:
+    - minio

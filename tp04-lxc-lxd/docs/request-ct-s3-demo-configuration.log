@@ -1,0 +1,87 @@
+
+PLAY [Attendre que le verrou apt soit libre] ***********************************
+
+TASK [Attendre la libération du verrou dpkg] ***********************************
+ok: [ct-s3-demo]
+
+PLAY [Configuration commune] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-s3-demo]
+
+TASK [common : Installer les outils de base] ***********************************
+ok: [ct-s3-demo]
+
+TASK [common : Créer le répertoire du projet] **********************************
+changed: [ct-s3-demo]
+
+TASK [common : Créer un utilisateur] *******************************************
+changed: [ct-s3-demo]
+
+TASK [common : Créer le groupe bd2c] *******************************************
+changed: [ct-s3-demo]
+
+TASK [common : Ajouter etudiant au groupe bd2c] ********************************
+changed: [ct-s3-demo]
+
+TASK [common : Créer le fichier info du projet] ********************************
+changed: [ct-s3-demo]
+
+PLAY [Serveur Web] *************************************************************
+skipping: no hosts matched
+
+PLAY [PostgreSQL] **************************************************************
+skipping: no hosts matched
+
+PLAY [Stockage MinIO] **********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-s3-demo]
+
+TASK [minio : Créer le groupe MinIO] *******************************************
+changed: [ct-s3-demo]
+
+TASK [minio : Créer l'utilisateur MinIO] ***************************************
+changed: [ct-s3-demo]
+
+TASK [minio : Créer le dossier de données] *************************************
+ok: [ct-s3-demo]
+
+TASK [minio : Installer les binaires MinIO et mc] ******************************
+changed: [ct-s3-demo] => (item=minio)
+changed: [ct-s3-demo] => (item=mc)
+
+TASK [minio : Créer le fichier des identifiants MinIO] *************************
+changed: [ct-s3-demo]
+
+TASK [minio : Installer le service systemd MinIO] ******************************
+changed: [ct-s3-demo]
+
+TASK [minio : Activer et démarrer MinIO] ***************************************
+changed: [ct-s3-demo]
+
+TASK [minio : Appliquer les changements MinIO] *********************************
+
+RUNNING HANDLER [minio : Redémarrer MinIO] *************************************
+changed: [ct-s3-demo]
+
+TASK [minio : Vérifier que MinIO répond] ***************************************
+ok: [ct-s3-demo]
+
+TASK [minio : Vérifier les buckets existants] **********************************
+ok: [ct-s3-demo] => (item=None)
+ok: [ct-s3-demo] => (item=None)
+ok: [ct-s3-demo] => (item=None)
+ok: [ct-s3-demo]
+
+TASK [minio : Créer les buckets absents] ***************************************
+skipping: [ct-s3-demo] => (item=None) 
+skipping: [ct-s3-demo] => (item=None) 
+skipping: [ct-s3-demo] => (item=None) 
+skipping: [ct-s3-demo]
+
+PLAY RECAP *********************************************************************
+ct-s3-demo                 : ok=19   changed=12   unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+[WARNING]: Could not match supplied host pattern, ignoring: webservers
+[WARNING]: Could not match supplied host pattern, ignoring: dbservers

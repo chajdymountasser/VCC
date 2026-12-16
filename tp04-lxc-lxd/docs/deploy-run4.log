@@ -1,0 +1,141 @@
+
+PLAY [Attendre que le verrou apt soit libre] ***********************************
+
+TASK [Attendre la libération du verrou dpkg] ***********************************
+ok: [ct-db]
+ok: [ct-s3]
+ok: [ct-web]
+
+PLAY [Configuration commune] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-db]
+ok: [ct-web]
+ok: [ct-s3]
+
+TASK [common : Installer les outils de base] ***********************************
+ok: [ct-db]
+ok: [ct-s3]
+ok: [ct-web]
+
+TASK [common : Créer le répertoire du projet] **********************************
+ok: [ct-db]
+ok: [ct-web]
+ok: [ct-s3]
+
+TASK [common : Créer un utilisateur] *******************************************
+ok: [ct-s3]
+ok: [ct-db]
+ok: [ct-web]
+
+TASK [common : Créer le groupe bd2c] *******************************************
+ok: [ct-web]
+ok: [ct-db]
+ok: [ct-s3]
+
+TASK [common : Ajouter etudiant au groupe bd2c] ********************************
+ok: [ct-db]
+ok: [ct-web]
+ok: [ct-s3]
+
+TASK [common : Créer le fichier info du projet] ********************************
+ok: [ct-db]
+ok: [ct-s3]
+ok: [ct-web]
+
+PLAY [Serveur Web] *************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-web]
+
+TASK [Installer Nginx (absent d'un conteneur neuf)] ****************************
+ok: [ct-web]
+
+TASK [Activer et démarrer Nginx] ***********************************************
+ok: [ct-web]
+
+TASK [nginx : Créer le dossier du site] ****************************************
+ok: [ct-web]
+
+TASK [nginx : Générer la page HTML personnalisée] ******************************
+ok: [ct-web]
+
+TASK [nginx : Générer la configuration Nginx] **********************************
+ok: [ct-web]
+
+PLAY [PostgreSQL] **************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-db]
+
+TASK [Installer acl (requis pour become_user postgres)] ************************
+changed: [ct-db]
+
+TASK [postgresql : Installer PostgreSQL] ***************************************
+ok: [ct-db]
+
+TASK [postgresql : Démarrer et activer PostgreSQL] *****************************
+ok: [ct-db]
+
+TASK [postgresql : Créer la base FSACCloud] ************************************
+[WARNING]: Module remote_tmp /var/lib/postgresql/.ansible/tmp did not exist and
+was created with a mode of 0700, this may cause issues when running as another
+user. To avoid this, create the remote_tmp dir with the correct permissions
+manually
+changed: [ct-db]
+
+TASK [postgresql : Créer le compte applicatif] *********************************
+changed: [ct-db]
+
+PLAY [Stockage MinIO] **********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-s3]
+
+TASK [minio : Créer le groupe MinIO] *******************************************
+changed: [ct-s3]
+
+TASK [minio : Créer l'utilisateur MinIO] ***************************************
+changed: [ct-s3]
+
+TASK [minio : Créer le dossier de données] *************************************
+changed: [ct-s3]
+
+TASK [minio : Installer les binaires MinIO et mc] ******************************
+changed: [ct-s3] => (item=minio)
+changed: [ct-s3] => (item=mc)
+
+TASK [minio : Créer le fichier des identifiants MinIO] *************************
+changed: [ct-s3]
+
+TASK [minio : Installer le service systemd MinIO] ******************************
+changed: [ct-s3]
+
+TASK [minio : Activer et démarrer MinIO] ***************************************
+changed: [ct-s3]
+
+TASK [minio : Appliquer les changements MinIO] *********************************
+
+RUNNING HANDLER [minio : Redémarrer MinIO] *************************************
+changed: [ct-s3]
+
+TASK [minio : Vérifier que MinIO répond] ***************************************
+ok: [ct-s3]
+
+TASK [minio : Vérifier les buckets existants] **********************************
+ok: [ct-s3] => (item=None)
+ok: [ct-s3] => (item=None)
+ok: [ct-s3] => (item=None)
+ok: [ct-s3]
+
+TASK [minio : Créer les buckets absents] ***************************************
+changed: [ct-s3] => (item=None)
+changed: [ct-s3] => (item=None)
+changed: [ct-s3] => (item=None)
+changed: [ct-s3]
+
+PLAY RECAP *********************************************************************
+ct-db                      : ok=14   changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+ct-s3                      : ok=20   changed=9    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+ct-web                     : ok=14   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

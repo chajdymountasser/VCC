@@ -1,0 +1,66 @@
+
+PLAY [Attendre que le verrou apt soit libre] ***********************************
+
+TASK [Attendre la libération du verrou dpkg] ***********************************
+ok: [ct-web-demo]
+
+PLAY [Configuration commune] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-web-demo]
+
+TASK [common : Installer les outils de base] ***********************************
+ok: [ct-web-demo]
+
+TASK [common : Créer le répertoire du projet] **********************************
+changed: [ct-web-demo]
+
+TASK [common : Créer un utilisateur] *******************************************
+changed: [ct-web-demo]
+
+TASK [common : Créer le groupe bd2c] *******************************************
+changed: [ct-web-demo]
+
+TASK [common : Ajouter etudiant au groupe bd2c] ********************************
+changed: [ct-web-demo]
+
+TASK [common : Créer le fichier info du projet] ********************************
+changed: [ct-web-demo]
+
+PLAY [Serveur Web] *************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-web-demo]
+
+TASK [Installer Nginx (absent d'un conteneur neuf)] ****************************
+changed: [ct-web-demo]
+
+TASK [Activer et démarrer Nginx] ***********************************************
+ok: [ct-web-demo]
+
+TASK [nginx : Créer le dossier du site] ****************************************
+changed: [ct-web-demo]
+
+TASK [nginx : Générer la page HTML personnalisée] ******************************
+changed: [ct-web-demo]
+
+TASK [nginx : Générer la configuration Nginx] **********************************
+changed: [ct-web-demo]
+
+RUNNING HANDLER [nginx : Vérifier la configuration Nginx] **********************
+ok: [ct-web-demo]
+
+RUNNING HANDLER [nginx : Recharger le service Nginx] ***************************
+changed: [ct-web-demo]
+
+PLAY [PostgreSQL] **************************************************************
+skipping: no hosts matched
+
+PLAY [Stockage MinIO] **********************************************************
+skipping: no hosts matched
+
+PLAY RECAP *********************************************************************
+ct-web-demo                : ok=16   changed=10   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+[WARNING]: Could not match supplied host pattern, ignoring: dbservers
+[WARNING]: Could not match supplied host pattern, ignoring: objectstorage

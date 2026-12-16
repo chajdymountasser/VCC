@@ -1,0 +1,57 @@
+
+PLAY [Configuration commune] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-s3]
+ok: [ct-db]
+ok: [ct-web]
+
+TASK [common : Installer les outils de base] ***********************************
+ok: [ct-web]
+ok: [ct-s3]
+ok: [ct-db]
+
+TASK [common : Créer le répertoire du projet] **********************************
+changed: [ct-s3]
+changed: [ct-db]
+changed: [ct-web]
+
+TASK [common : Créer un utilisateur] *******************************************
+changed: [ct-db]
+changed: [ct-s3]
+changed: [ct-web]
+
+TASK [common : Créer le groupe bd2c] *******************************************
+changed: [ct-db]
+changed: [ct-s3]
+changed: [ct-web]
+
+TASK [common : Ajouter etudiant au groupe bd2c] ********************************
+changed: [ct-db]
+changed: [ct-s3]
+changed: [ct-web]
+
+TASK [common : Créer le fichier info du projet] ********************************
+changed: [ct-s3]
+changed: [ct-db]
+changed: [ct-web]
+
+PLAY [Serveur Web] *************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-web]
+
+TASK [nginx : Créer le dossier du site] ****************************************
+changed: [ct-web]
+
+TASK [nginx : Générer la page HTML personnalisée] ******************************
+changed: [ct-web]
+
+TASK [nginx : Générer la configuration Nginx] **********************************
+fatal: [ct-web]: FAILED! => {"changed": false, "checksum": "477bd576894bf083c840ec2dc568bfc67bc61039", "msg": "Destination directory /etc/nginx/conf.d does not exist"}
+
+PLAY RECAP *********************************************************************
+ct-db                      : ok=7    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+ct-s3                      : ok=7    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+ct-web                     : ok=10   changed=7    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

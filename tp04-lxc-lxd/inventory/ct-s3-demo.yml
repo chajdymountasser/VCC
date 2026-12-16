@@ -1,0 +1,8 @@
+all:
+  vars:
+    ansible_user: clouduser
+  children:
+    objectstorage:
+      hosts:
+        ct-s3-demo:
+          ansible_host: 10.10.10.140

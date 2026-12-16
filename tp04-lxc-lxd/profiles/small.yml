@@ -1,0 +1,14 @@
+name: small
+description: ""
+config:
+  limits.cpu: "1"
+  limits.memory: 1GiB
+devices:
+  root:
+    path: /
+    pool: default
+    size: 10GiB
+    type: disk
+used_by:
+- /1.0/instances/ct-small
+project: default

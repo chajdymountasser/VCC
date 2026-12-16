@@ -1,0 +1,13 @@
+name: large
+description: ""
+config:
+  limits.cpu: "4"
+  limits.memory: 4GiB
+devices:
+  root:
+    path: /
+    pool: default
+    size: 40GiB
+    type: disk
+used_by: []
+project: default

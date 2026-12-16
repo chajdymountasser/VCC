@@ -1,0 +1,14 @@
+containers:
+  - {name: ct-web, image: "ubuntu:24.04", profile: medium, role: nginx}
+  - name: ct-db
+    image: "ubuntu:24.04"
+    profile: medium
+    role: postgresql
+    volumes:
+      - {name: pgdata, path: /var/lib/postgresql}
+  - name: ct-s3
+    image: "ubuntu:24.04"
+    profile: medium
+    role: minio
+    volumes:
+      - {name: miniodata, path: /data}

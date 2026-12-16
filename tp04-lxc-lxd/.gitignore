@@ -1,0 +1,13 @@
+.venv/
+*.pem
+*.key
+id_*
+.vault_pass
+*.tar.gz
+.venv/
+
+# Fichiers sensibles et fichiers générés
+vault.yml
+__pycache__/
+*.pyc
+.venv/

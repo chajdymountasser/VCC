@@ -1,0 +1,24 @@
+
+PLAY [Tester Nginx] ************************************************************
+
+TASK [HTTP Nginx répond] *******************************************************
+ok: [ct-web]
+
+PLAY [Tester PostgreSQL] *******************************************************
+
+TASK [pg_isready] **************************************************************
+ok: [ct-db]
+
+TASK [La base fsaccloud existe] ************************************************
+ok: [ct-db]
+
+PLAY [Tester MinIO] ************************************************************
+
+TASK [Santé MinIO] *************************************************************
+ok: [ct-s3]
+
+PLAY RECAP *********************************************************************
+ct-db                      : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+ct-s3                      : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+ct-web                     : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

@@ -1,0 +1,90 @@
+
+PLAY [Attendre que le verrou apt soit libre] ***********************************
+
+TASK [Attendre la libération du verrou dpkg] ***********************************
+ok: [ct-web]
+ok: [ct-db]
+ok: [ct-s3]
+
+PLAY [Configuration commune] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-web]
+ok: [ct-db]
+ok: [ct-s3]
+
+TASK [common : Installer les outils de base] ***********************************
+ok: [ct-db]
+ok: [ct-web]
+ok: [ct-s3]
+
+TASK [common : Créer le répertoire du projet] **********************************
+ok: [ct-db]
+ok: [ct-s3]
+ok: [ct-web]
+
+TASK [common : Créer un utilisateur] *******************************************
+ok: [ct-s3]
+ok: [ct-db]
+ok: [ct-web]
+
+TASK [common : Créer le groupe bd2c] *******************************************
+ok: [ct-s3]
+ok: [ct-web]
+ok: [ct-db]
+
+TASK [common : Ajouter etudiant au groupe bd2c] ********************************
+ok: [ct-web]
+ok: [ct-db]
+ok: [ct-s3]
+
+TASK [common : Créer le fichier info du projet] ********************************
+ok: [ct-db]
+ok: [ct-web]
+ok: [ct-s3]
+
+PLAY [Serveur Web] *************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-web]
+
+TASK [Installer Nginx (absent d'un conteneur neuf)] ****************************
+changed: [ct-web]
+
+TASK [Activer et démarrer Nginx] ***********************************************
+ok: [ct-web]
+
+TASK [nginx : Créer le dossier du site] ****************************************
+ok: [ct-web]
+
+TASK [nginx : Générer la page HTML personnalisée] ******************************
+ok: [ct-web]
+
+TASK [nginx : Générer la configuration Nginx] **********************************
+changed: [ct-web]
+
+RUNNING HANDLER [nginx : Vérifier la configuration Nginx] **********************
+ok: [ct-web]
+
+RUNNING HANDLER [nginx : Recharger le service Nginx] ***************************
+changed: [ct-web]
+
+PLAY [PostgreSQL] **************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-db]
+
+TASK [postgresql : Installer PostgreSQL] ***************************************
+changed: [ct-db]
+
+TASK [postgresql : Démarrer et activer PostgreSQL] *****************************
+ok: [ct-db]
+
+TASK [postgresql : Créer la base FSACCloud] ************************************
+fatal: [ct-db]: FAILED! => {"msg": "Failed to set permissions on the temporary files Ansible needs to create when becoming an unprivileged user (rc: 1, err: chmod: invalid mode: ‘A+user:postgres:rx:allow’\nTry 'chmod --help' for more information.\n}). For information on working around this, see https://docs.ansible.com/ansible-core/2.16/playbook_guide/playbooks_privilege_escalation.html#risks-of-becoming-an-unprivileged-user"}
+
+PLAY RECAP *********************************************************************
+ct-db                      : ok=11   changed=1    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+ct-s3                      : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+ct-web                     : ok=16   changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

@@ -1,0 +1,17 @@
+# Catalogue FSACCloud : un produit = un rôle Ansible + ses volumes persistants.
+# Le volume porte le nom "<nom-du-conteneur>-<suffix>".
+products:
+  ubuntu:
+    role: base
+    volumes: []
+  nginx:
+    role: nginx
+    volumes: []
+  postgresql:
+    role: postgresql
+    volumes:
+      - {suffix: data, path: /var/lib/postgresql}
+  minio:
+    role: minio
+    volumes:
+      - {suffix: data, path: /srv/minio/data}

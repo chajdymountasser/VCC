@@ -1,0 +1,15 @@
+# Volumes personnalisés du pool "default" (btrfs)
+volumes:
+  - name: data
+    purpose: test de persistance (exercice 5)
+    attached_to: ct02:/data
+  - name: pgdata
+    purpose: données PostgreSQL
+    mount_path: /var/lib/postgresql
+    owner: postgres:postgres
+    mode: "0700"
+  - name: miniodata
+    purpose: données MinIO
+    mount_path: /data
+    owner: minio-user:minio-user
+    mode: "0750"

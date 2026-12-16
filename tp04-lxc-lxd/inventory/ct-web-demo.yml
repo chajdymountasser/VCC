@@ -1,0 +1,8 @@
+all:
+  vars:
+    ansible_user: clouduser
+  children:
+    webservers:
+      hosts:
+        ct-web-demo:
+          ansible_host: 10.10.10.21

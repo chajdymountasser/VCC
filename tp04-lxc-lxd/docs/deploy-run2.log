@@ -1,0 +1,51 @@
+
+PLAY [Configuration commune] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-s3]
+ok: [ct-web]
+ok: [ct-db]
+
+TASK [common : Installer les outils de base] ***********************************
+ok: [ct-s3]
+ok: [ct-db]
+ok: [ct-web]
+
+TASK [common : Créer le répertoire du projet] **********************************
+ok: [ct-s3]
+ok: [ct-db]
+ok: [ct-web]
+
+TASK [common : Créer un utilisateur] *******************************************
+ok: [ct-db]
+ok: [ct-s3]
+ok: [ct-web]
+
+TASK [common : Créer le groupe bd2c] *******************************************
+ok: [ct-s3]
+ok: [ct-db]
+ok: [ct-web]
+
+TASK [common : Ajouter etudiant au groupe bd2c] ********************************
+ok: [ct-db]
+ok: [ct-s3]
+ok: [ct-web]
+
+TASK [common : Créer le fichier info du projet] ********************************
+ok: [ct-db]
+ok: [ct-s3]
+ok: [ct-web]
+
+PLAY [Serveur Web] *************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-web]
+
+TASK [Installer Nginx (absent d'un conteneur neuf)] ****************************
+fatal: [ct-web]: FAILED! => {"cache_update_time": 1797355913, "cache_updated": true, "changed": false, "msg": "'/usr/bin/apt-get -y -o \"Dpkg::Options::=--force-confdef\" -o \"Dpkg::Options::=--force-confold\"       install 'nginx=1.24.0-2ubuntu7.23'' failed: E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 749 (unattended-upgr)\nE: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?\n", "rc": 100, "stderr": "E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 749 (unattended-upgr)\nE: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?\n", "stderr_lines": ["E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 749 (unattended-upgr)", "E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?"], "stdout": "", "stdout_lines": []}
+
+PLAY RECAP *********************************************************************
+ct-db                      : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+ct-s3                      : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+ct-web                     : ok=8    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

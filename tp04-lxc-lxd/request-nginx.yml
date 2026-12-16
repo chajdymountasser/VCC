@@ -1,0 +1,4 @@
+product: nginx
+name: ct-web-demo
+profile: small
+image: ubuntu:24.04

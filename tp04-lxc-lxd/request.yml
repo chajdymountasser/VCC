@@ -1,0 +1,4 @@
+product: minio
+name: ct-s3-demo
+profile: small
+image: ubuntu:24.04

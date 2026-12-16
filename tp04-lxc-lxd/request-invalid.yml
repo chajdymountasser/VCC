@@ -1,0 +1,4 @@
+product: oracle
+name: CT_Mauvais
+profile: gigantesque
+image: ubuntu:24.04

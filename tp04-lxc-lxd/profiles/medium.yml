@@ -1,0 +1,14 @@
+name: medium
+description: ""
+config:
+  limits.cpu: "2"
+  limits.memory: 2GiB
+devices:
+  root:
+    path: /
+    pool: default
+    size: 20GiB
+    type: disk
+used_by:
+- /1.0/instances/ct-medium
+project: default

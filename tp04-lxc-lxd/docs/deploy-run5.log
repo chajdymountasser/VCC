@@ -1,0 +1,134 @@
+
+PLAY [Attendre que le verrou apt soit libre] ***********************************
+
+TASK [Attendre la libération du verrou dpkg] ***********************************
+ok: [ct-s3]
+ok: [ct-web]
+ok: [ct-db]
+
+PLAY [Configuration commune] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-db]
+ok: [ct-web]
+ok: [ct-s3]
+
+TASK [common : Installer les outils de base] ***********************************
+ok: [ct-db]
+ok: [ct-s3]
+ok: [ct-web]
+
+TASK [common : Créer le répertoire du projet] **********************************
+ok: [ct-s3]
+ok: [ct-db]
+ok: [ct-web]
+
+TASK [common : Créer un utilisateur] *******************************************
+ok: [ct-s3]
+ok: [ct-web]
+ok: [ct-db]
+
+TASK [common : Créer le groupe bd2c] *******************************************
+ok: [ct-db]
+ok: [ct-web]
+ok: [ct-s3]
+
+TASK [common : Ajouter etudiant au groupe bd2c] ********************************
+ok: [ct-s3]
+ok: [ct-db]
+ok: [ct-web]
+
+TASK [common : Créer le fichier info du projet] ********************************
+ok: [ct-db]
+ok: [ct-s3]
+ok: [ct-web]
+
+PLAY [Serveur Web] *************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-web]
+
+TASK [Installer Nginx (absent d'un conteneur neuf)] ****************************
+ok: [ct-web]
+
+TASK [Activer et démarrer Nginx] ***********************************************
+ok: [ct-web]
+
+TASK [nginx : Créer le dossier du site] ****************************************
+ok: [ct-web]
+
+TASK [nginx : Générer la page HTML personnalisée] ******************************
+ok: [ct-web]
+
+TASK [nginx : Générer la configuration Nginx] **********************************
+ok: [ct-web]
+
+PLAY [PostgreSQL] **************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-db]
+
+TASK [Installer acl (requis pour become_user postgres)] ************************
+ok: [ct-db]
+
+TASK [postgresql : Installer PostgreSQL] ***************************************
+ok: [ct-db]
+
+TASK [postgresql : Démarrer et activer PostgreSQL] *****************************
+ok: [ct-db]
+
+TASK [postgresql : Créer la base FSACCloud] ************************************
+ok: [ct-db]
+
+TASK [postgresql : Créer le compte applicatif] *********************************
+ok: [ct-db]
+
+PLAY [Stockage MinIO] **********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ct-s3]
+
+TASK [minio : Créer le groupe MinIO] *******************************************
+ok: [ct-s3]
+
+TASK [minio : Créer l'utilisateur MinIO] ***************************************
+ok: [ct-s3]
+
+TASK [minio : Créer le dossier de données] *************************************
+ok: [ct-s3]
+
+TASK [minio : Installer les binaires MinIO et mc] ******************************
+ok: [ct-s3] => (item=minio)
+ok: [ct-s3] => (item=mc)
+
+TASK [minio : Créer le fichier des identifiants MinIO] *************************
+ok: [ct-s3]
+
+TASK [minio : Installer le service systemd MinIO] ******************************
+ok: [ct-s3]
+
+TASK [minio : Activer et démarrer MinIO] ***************************************
+ok: [ct-s3]
+
+TASK [minio : Appliquer les changements MinIO] *********************************
+
+TASK [minio : Vérifier que MinIO répond] ***************************************
+ok: [ct-s3]
+
+TASK [minio : Vérifier les buckets existants] **********************************
+ok: [ct-s3] => (item=None)
+ok: [ct-s3] => (item=None)
+ok: [ct-s3] => (item=None)
+ok: [ct-s3]
+
+TASK [minio : Créer les buckets absents] ***************************************
+skipping: [ct-s3] => (item=None) 
+skipping: [ct-s3] => (item=None) 
+skipping: [ct-s3] => (item=None) 
+skipping: [ct-s3]
+
+PLAY RECAP *********************************************************************
+ct-db                      : ok=14   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+ct-s3                      : ok=18   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+ct-web                     : ok=14   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
